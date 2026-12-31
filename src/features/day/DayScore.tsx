@@ -38,7 +38,7 @@ export function DayScore({ day }: { day: DayKey }) {
 
   return (
     // The digits bring their own room to roll in, above and below.
-    <div className="-my-3 flex items-center gap-4">
+    <div className="-my-4 flex items-center gap-4">
       <p dir="ltr" className="relative flex items-baseline" aria-label={`نسبة إنجاز اليوم ${value ?? 0}%`}>
         <Num value={value ?? 0} className="text-hero font-semibold tracking-tight" />
         <span aria-hidden className="ps-1 text-xl font-semibold">

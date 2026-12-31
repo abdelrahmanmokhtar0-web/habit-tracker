@@ -120,7 +120,12 @@ export class Store {
   }
 
   async #write({ table, value }: Change) {
-    await this.#db.table(table).put(value)
+    await this.#db.transaction('rw', table, (transaction) => {
+      const put = this.#db.table(table).put(value)
+      // Asks for the commit in the same breath, so a tap survives closing the app right after it.
+      transaction.idbtrans.commit()
+      return put
+    })
   }
 
   #rebuild() {

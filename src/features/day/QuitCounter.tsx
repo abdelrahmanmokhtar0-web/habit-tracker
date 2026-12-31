@@ -34,7 +34,7 @@ export function QuitCounter({ habit }: { habit: Habit }) {
           <EyeOff size={20} />
         </IconButton>
       </header>
-      <div className="flex items-end justify-between gap-4 ps-9">
+      <div className="-mt-1 flex items-end justify-between gap-4 ps-9">
         <div>
           <p className="flex items-baseline gap-2">
             <Num value={current} className="text-xl leading-9 font-semibold" />

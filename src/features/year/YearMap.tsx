@@ -5,9 +5,10 @@ import type { Cell } from '../../domain/progress.ts'
 import { MONTHS } from '../../lib/format.ts'
 import { useWidth } from '../../lib/useWidth.ts'
 
-/** Four months never take more week columns than this, so three rows of them fill the screen. */
-const COLUMNS = 19
 const GAP = 3
+
+/** How many days of the week come before this one. */
+const offsetOf = (day: DayKey) => (weekdayOf(day) - WEEK_START + 7) % 7
 
 interface YearMapProps {
   year: number
@@ -20,16 +21,20 @@ interface YearMapProps {
 /** The whole year at once: a square a day, a column a week from Saturday down, right to left. */
 export function YearMap({ year, cells, today, onPick }: YearMapProps) {
   const [ref, width] = useWidth<HTMLDivElement>()
-  // Whole half-pixels stay sharp on a 2x screen.
-  const pitch = Math.floor(((width + GAP) / COLUMNS) * 2) / 2
   const start = makeDay(year, 1, 1)
+  // Three rows of four months, each 18 or 19 weeks long.
+  const bands = [0, 4, 8].map((month) => {
+    const from = addMonths(start, month)
+    const to = addDays(addMonths(from, 4), -1)
+    return { from, to, weeks: Math.ceil((offsetOf(from) + daysBetween(from, to) + 1) / 7) }
+  })
+  // The longest row fills the screen. Whole half-pixels stay sharp on a 2x screen.
+  const pitch = Math.floor(((width + GAP) / Math.max(...bands.map((band) => band.weeks))) * 2) / 2
 
   return (
     <div ref={ref} className="grid gap-4">
       {width > 0 &&
-        [0, 4, 8].map((month) => {
-          const from = addMonths(start, month)
-          const to = addDays(addMonths(from, 4), -1)
+        bands.map(({ from, to }) => {
           const first = daysBetween(start, from)
           return (
             <Band
@@ -59,7 +64,7 @@ interface BandProps {
 
 const Band = memo(function Band({ from, to, cells, today, pitch, onPick }: BandProps) {
   const size = pitch - GAP
-  const offset = (weekdayOf(from) - WEEK_START + 7) % 7
+  const offset = offsetOf(from)
   const days = useMemo(() => eachDay(from, to), [from, to])
   const data = useMemo(() => days.map((date): Activity => ({ date, count: 0, level: 0 })), [days])
   const looks = useMemo(() => {
