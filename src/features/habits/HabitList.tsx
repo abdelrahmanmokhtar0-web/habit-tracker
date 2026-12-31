@@ -1,10 +1,12 @@
 import { ChevronLeft, Plus } from 'lucide-react'
+import * as m from 'motion/react-m'
 import { useState } from 'react'
 import { actions, useData, useToday } from '../../data/app.ts'
 import { weekStartOf } from '../../domain/day.ts'
 import { isStopped, targetFor } from '../../domain/habit.ts'
 import type { Habit } from '../../domain/types.ts'
 import { days } from '../../lib/format.ts'
+import { pop } from '../../lib/motion.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Sheet } from '../../ui/Sheet.tsx'
 import { say } from '../../ui/Toaster.tsx'
@@ -59,14 +61,20 @@ export function HabitList() {
 function HabitButton({ habit, caption, onClick }: { habit: Habit; caption: string; onClick: () => void }) {
   const Icon = habitIcon(habit.icon)
   return (
-    <button type="button" onClick={onClick} className="flex min-h-16 w-full items-center gap-3 py-2 text-start">
+    <m.button
+      type="button"
+      onClick={onClick}
+      whileTap={{ scale: 0.98 }}
+      transition={pop}
+      className="flex min-h-16 w-full items-center gap-3 py-2 text-start"
+    >
       <Icon size={24} strokeWidth={1.75} aria-hidden className="shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-base font-medium">{habit.name}</span>
         <span className="block text-sm text-ink-2">{caption}</span>
       </span>
       <ChevronLeft size={20} aria-hidden className="shrink-0 text-ink-3" />
-    </button>
+    </m.button>
   )
 }
 

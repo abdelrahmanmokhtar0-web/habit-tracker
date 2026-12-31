@@ -37,7 +37,7 @@ export function Overview({ onSelect }: { onSelect: (id: string) => void }) {
             const unit = habit.kind === 'weekly' ? weeksUnit : daysUnit
             return (
               // The whole row reacts to a finger. The button in it is for VoiceOver and the keyboard.
-              <tr key={habit.id} onClick={() => onSelect(habit.id)} className="border-b border-line tabular-nums">
+              <tr key={habit.id} onClick={() => onSelect(habit.id)} className="border-b border-line tabular-nums active:bg-fill">
                 <th scope="row" className="max-w-0 text-start font-medium" style={{ width: '34%' }}>
                   <button type="button" className="flex min-h-13 w-full items-center gap-2 text-start">
                     <Icon size={18} aria-hidden className="shrink-0" />

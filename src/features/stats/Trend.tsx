@@ -39,41 +39,45 @@ export function Trend({ title, periods, tally }: TrendProps) {
           <Num value={value} suffix="%" className="text-xl font-semibold" />
         )}
       </header>
-      <div className="mt-3 grid auto-cols-fr grid-flow-col border-b border-line">
-        {tallies.map((item, i) => {
-          const rate = percent(item)
-          const isPicked = i === picked
-          return (
-            <button
-              key={periods[i]!.from}
-              type="button"
-              aria-pressed={isPicked}
-              aria-label={`${periodName(periods[i]!, today)}: ${rate === null ? 'مفيش بيانات' : `${rate}%`}`}
-              onClick={() => setPicked(i)}
-              className="grid h-24 justify-items-center"
+      {/* The outer bars line up with the page margins, which makes room for 44px buttons on a zoomed iPhone too. */}
+      <div className="-mx-2.5 mt-3">
+        <div className="relative grid auto-cols-fr grid-flow-col">
+          {tallies.map((item, i) => {
+            const rate = percent(item)
+            const isPicked = i === picked
+            return (
+              <button
+                key={periods[i]!.from}
+                type="button"
+                aria-pressed={isPicked}
+                aria-label={`${periodName(periods[i]!, today)}: ${rate === null ? 'مفيش بيانات' : `${rate}%`}`}
+                onClick={() => setPicked(i)}
+                className="grid h-24 justify-items-center"
+              >
+                <span aria-hidden className="relative h-full w-6 overflow-hidden">
+                  <m.span
+                    initial={false}
+                    // Slides a full-height bar up from under the baseline, so its corners keep their shape.
+                    animate={{ y: `${100 - Math.max(rate ?? 0, rate === null ? 0 : 3)}%`, opacity: isPicked ? 1 : 0.35 }}
+                    transition={glide}
+                    className={`absolute inset-0 rounded-t-cell ${rate === 0 ? 'bg-edge' : 'bg-accent'}`}
+                  />
+                </span>
+              </button>
+            )
+          })}
+          <span aria-hidden className="absolute inset-x-2.5 -bottom-px h-px bg-line" />
+        </div>
+        <div aria-hidden className="mt-1.5 grid auto-cols-fr grid-flow-col">
+          {periods.map((period, i) => (
+            <span
+              key={period.from}
+              className={`text-center text-xs tabular-nums ${i === picked ? 'font-semibold' : 'text-ink-3'}`}
             >
-              <span aria-hidden className="relative h-full w-6 overflow-hidden">
-                <m.span
-                  initial={false}
-                  // Slides a full-height bar up from under the baseline, so its corners keep their shape.
-                  animate={{ y: `${100 - Math.max(rate ?? 0, rate === null ? 0 : 3)}%`, opacity: isPicked ? 1 : 0.35 }}
-                  transition={glide}
-                  className={`absolute inset-0 rounded-t-cell ${rate === 0 ? 'bg-edge' : 'bg-accent'}`}
-                />
-              </span>
-            </button>
-          )
-        })}
-      </div>
-      <div aria-hidden className="mt-1 grid auto-cols-fr grid-flow-col">
-        {periods.map((period, i) => (
-          <span
-            key={period.from}
-            className={`text-center text-xs tabular-nums ${i === picked ? 'font-semibold' : 'text-ink-3'}`}
-          >
-            {period.unit === 'month' ? monthName(period.from) : `${dateOf(period.from)}/${monthOf(period.from)}`}
-          </span>
-        ))}
+              {period.unit === 'month' ? monthName(period.from) : `${dateOf(period.from)}/${monthOf(period.from)}`}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   )

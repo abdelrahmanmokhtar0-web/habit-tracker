@@ -8,7 +8,8 @@ import { WeekStrip } from '../features/day/WeekStrip.tsx'
 import { longDate, relativeDay, shortDate, weekdayName } from '../lib/format.ts'
 import { Button } from '../ui/Button.tsx'
 
-export function Today() {
+/** `update` switches to a new version of the app, once there is one. */
+export function Today({ update }: { update: (() => void) | null }) {
   const today = useToday()
   const [picked, setPicked] = useState<DayKey | null>(null)
   const day = picked ?? today
@@ -19,7 +20,7 @@ export function Today() {
   const title = relativeDay(day, today)
   return (
     <div className="grid gap-5 px-5">
-      <Notices />
+      <Notices update={update} />
       <div>
         <header className="flex min-h-12 items-center justify-between gap-2">
           <h1 className="text-lg font-semibold">

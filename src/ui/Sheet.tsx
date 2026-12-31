@@ -1,6 +1,7 @@
 import { Drawer } from '@base-ui/react/drawer'
 import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { IconButton } from './Button.tsx'
 
 interface SheetProps {
   open: boolean
@@ -34,10 +35,7 @@ export function Sheet({ open, onClose, onClosed, title, action, children }: Shee
               <header className="flex shrink-0 items-center justify-between gap-2 ps-5 pe-2 pt-1 pb-2">
                 <Drawer.Title className="text-lg font-semibold">{title}</Drawer.Title>
                 {action ?? (
-                  <Drawer.Close
-                    aria-label="إغلاق"
-                    className="grid size-11 shrink-0 place-items-center rounded-control text-ink-2"
-                  >
+                  <Drawer.Close render={<IconButton label="إغلاق" className="text-ink-2" />}>
                     <X size={22} />
                   </Drawer.Close>
                 )}

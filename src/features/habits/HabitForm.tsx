@@ -8,6 +8,7 @@ import { DEFAULT_TARGET, isBuiltIn, isStopped, targetFor } from '../../domain/ha
 import { MAX_NAME_LENGTH, MAX_TARGET, MIN_TARGET, type Habit, type HabitKind } from '../../domain/types.ts'
 import { days } from '../../lib/format.ts'
 import { Button, IconButton } from '../../ui/Button.tsx'
+import { pressable } from '../../ui/Choice.tsx'
 import { Confirm } from '../../ui/Confirm.tsx'
 import { Stepper } from '../../ui/Stepper.tsx'
 import { say } from '../../ui/Toaster.tsx'
@@ -80,7 +81,7 @@ export function HabitForm({ habit, onDone }: { habit: Habit | null; onDone: () =
                 key={option.value}
                 value={option.value}
                 nativeButton
-                render={<button type="button" />}
+                render={pressable}
                 className="group flex min-h-14 items-center gap-3 rounded-control border border-line px-4 py-2 text-start data-checked:border-ink"
               >
                 <span className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-edge group-data-checked:border-ink">
@@ -132,7 +133,7 @@ export function HabitForm({ habit, onDone }: { habit: Habit | null; onDone: () =
                 value={key}
                 aria-label={iconName}
                 nativeButton
-                render={<button type="button" />}
+                render={pressable}
                 className="grid size-11 place-items-center rounded-control text-ink-2 data-checked:bg-ink data-checked:text-on-ink"
               >
                 <Icon size={22} strokeWidth={1.75} aria-hidden />

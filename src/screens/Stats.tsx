@@ -32,16 +32,18 @@ export function Stats({ selection, onSelect }: StatsProps) {
     <div className="grid gap-8 px-5 pb-20">
       <header>
         <h1 className="flex min-h-12 items-center text-lg font-semibold">{habit?.name ?? 'المجموع'}</h1>
-        <div className="flex items-end justify-between gap-4">
+        <div className="flex items-baseline-last justify-between gap-4">
           <div>
             <Num value={streak.current} className="text-hero font-semibold tracking-tight" />
             <p className="text-base text-ink-2">{streakText(habit, streak.current)}</p>
           </div>
-          <dl className="flex gap-6 text-end">
-            <Figure label="أطول سلسلة" value={streak.longest} unit={unit(streak.longest)} />
-            {habit?.kind === 'quit' && (
-              <Total value={cleanDays(habit, logOf(logs, habit), today).total} />
-            )}
+          <dl className="flex gap-6">
+            <Figure
+              label={habit?.kind === 'quit' ? 'أطول فترة' : 'أطول سلسلة'}
+              value={streak.longest}
+              unit={unit(streak.longest)}
+            />
+            {habit?.kind === 'quit' && <Total value={cleanDays(habit, logOf(logs, habit), today).total} />}
           </dl>
         </div>
       </header>
@@ -80,9 +82,9 @@ const Total = ({ value }: { value: number }) => <Figure label="الإجمالي"
 
 function Figure({ label, value, unit }: { label: string; value: number; unit: string }) {
   return (
-    <div>
+    <div className="flex flex-col-reverse">
       <dt className="text-sm text-ink-2">{label}</dt>
-      <dd className="flex items-baseline justify-end gap-1.5">
+      <dd className="flex items-baseline gap-1.5">
         <Num value={value} className="text-xl font-semibold" />
         <span className="text-sm text-ink-2">{unit}</span>
       </dd>

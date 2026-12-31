@@ -6,7 +6,6 @@ import { isStopped } from '../../domain/habit.ts'
 import { dayWithEarlyFajr } from '../../domain/prayer-times.ts'
 import { nightHour, weekdayName } from '../../lib/format.ts'
 import { isInstalled, isIOS } from '../../lib/platform.ts'
-import { useAppUpdate } from '../../lib/update.ts'
 import { Button, IconButton } from '../../ui/Button.tsx'
 import { say } from '../../ui/Toaster.tsx'
 import { takeBackup } from '../backup/files.ts'
@@ -14,10 +13,9 @@ import { takeBackup } from '../backup/files.ts'
 const DAY_MS = 86_400_000
 
 /** At most one message at the top of the day, the most pressing first. */
-export function Notices() {
+export function Notices({ update }: { update: (() => void) | null }) {
   const { settings, habits, logs } = useData()
   const now = useNow()
-  const update = useAppUpdate()
 
   const early = dayWithEarlyFajr(settings.city, now, settings.dayEndHour)
   const prayer = habits.find((habit) => habit.kind === 'prayer' && !isStopped(habit))
@@ -43,8 +41,8 @@ export function Notices() {
   if (isIOS && !isInstalled && !settings.installHintDismissed) {
     return (
       <Notice onDismiss={() => actions.editSettings({ installHintDismissed: true })}>
-        ضيف التطبيق للشاشة الرئيسية قبل ما تبدأ: زرار المشاركة، وبعدها «إضافة إلى الشاشة الرئيسية». اللي تسجّله هنا في
-        Safari مش هيتنقل معاه.
+        ضيف التطبيق للشاشة الرئيسية قبل ما تبدأ: زرار المشاركة (أو جوه •••)، وبعدها «إضافة إلى الشاشة الرئيسية». اللي
+        تسجّله هنا في Safari مش هيتنقل معاه.
       </Notice>
     )
   }
