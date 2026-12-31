@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>عاداتي</title>
+    <meta name="description" content="متابعة عاداتي اليومية على مدار السنة" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <meta name="robots" content="noindex" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="عاداتي" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href="%BASE_URL%icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="apple-touch-startup-image" href="%BASE_URL%splash-light.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" />
+    <link rel="apple-touch-startup-image" href="%BASE_URL%splash-dark.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" />
+    <script>
+      // Picks the theme before the first paint, so a dark screen never flashes white.
+      ;(function () {
+        var theme = 'system'
+        try {
+          theme = localStorage.getItem('theme') || theme
+        } catch (e) {}
+        var dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name=theme-color]').content = dark ? '#000000' : '#ffffff'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>التطبيق محتاج JavaScript عشان يشتغل.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
